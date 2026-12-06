@@ -1,0 +1,1539 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>Cuaderno de problemas</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #e8f1e4;
+      --surface: #ffffff;
+      --ink: #15241b;
+      --mut: #566558;
+      --line: #c9d8c4;
+      --accent: #2748c4;
+      --on-accent: #ffffff;
+      --soft: #dce5fb;
+      --grid: #d9e6d4;
+      --err: #b3261e;
+      --ok: #1b6e3c;
+      --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111a15; --surface: #19251f; --ink: #e8f0ea; --mut: #96a89b; --line: #2c3b32;
+        --accent: #86a2ff; --on-accent: #0c142e; --soft: #26345e; --grid: #223028; --err: #ff9188;
+        --ok: #6ee7a0;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111a15; --surface: #19251f; --ink: #e8f0ea; --mut: #96a89b; --line: #2c3b32;
+      --accent: #86a2ff; --on-accent: #0c142e; --soft: #26345e; --grid: #223028; --err: #ff9188;
+      --ok: #6ee7a0;
+      color-scheme: dark;
+    }
+
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    * { box-sizing: border-box; }
+    [hidden]:not([hidden="until-found"]) { display: none !important; }
+    img { max-width: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg); color: var(--ink);
+      font: 15px/1.55 var(--font-body);
+      padding-block: 28px 56px;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-color: color-mix(in srgb, var(--ink) 8%, transparent);
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cg fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 24V96M24 60H132'/%3E%3Cpath d='M24 60c18-34 36-34 54 0s36 34 54 0'/%3E%3Cpath d='M240 180L330 180L330 120Z'/%3E%3Cpath d='M318 180v-12h12'/%3E%3Ccircle cx='292' cy='296' r='34'/%3E%3Cpath d='M292 296L316 272'/%3E%3C/g%3E%3Cg fill='black' font-family='Georgia,serif'%3E%3Ctext x='236' y='70' font-size='44'%3E&%23960;%3C/text%3E%3Ctext x='34' y='214' font-size='46'%3E&%238721;%3C/text%3E%3Ctext x='120' y='168' font-size='34'%3E&%238734;%3C/text%3E%3Ctext x='118' y='250' font-size='30'%3E&%238730;x%3C/text%3E%3Ctext x='26' y='320' font-size='18' font-style='italic'%3Ex&%23178; + y&%23178; = r&%23178;%3C/text%3E%3Ctext x='166' y='350' font-size='50'%3E&%238747;%3C/text%3E%3Ctext x='346' y='250' font-size='26'%3E&%23916;%3C/text%3E%3C/g%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cg fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 24V96M24 60H132'/%3E%3Cpath d='M24 60c18-34 36-34 54 0s36 34 54 0'/%3E%3Cpath d='M240 180L330 180L330 120Z'/%3E%3Cpath d='M318 180v-12h12'/%3E%3Ccircle cx='292' cy='296' r='34'/%3E%3Cpath d='M292 296L316 272'/%3E%3C/g%3E%3Cg fill='black' font-family='Georgia,serif'%3E%3Ctext x='236' y='70' font-size='44'%3E&%23960;%3C/text%3E%3Ctext x='34' y='214' font-size='46'%3E&%238721;%3C/text%3E%3Ctext x='120' y='168' font-size='34'%3E&%238734;%3C/text%3E%3Ctext x='118' y='250' font-size='30'%3E&%238730;x%3C/text%3E%3Ctext x='26' y='320' font-size='18' font-style='italic'%3Ex&%23178; + y&%23178; = r&%23178;%3C/text%3E%3Ctext x='166' y='350' font-size='50'%3E&%238747;%3C/text%3E%3Ctext x='346' y='250' font-size='26'%3E&%23916;%3C/text%3E%3C/g%3E%3C/svg%3E");
+      -webkit-mask-size: 380px 380px; mask-size: 380px 380px;
+    }
+
+    .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+    .top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .top > svg { flex: none; color: var(--accent); }
+    .top-text { flex: 1; min-width: 240px; }
+    .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    h1 { font: 700 28px/1.15 var(--font-display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+    .lede { margin: 4px 0 0; color: var(--mut); max-width: 62ch; }
+
+    .cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 820px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+    }
+    h2 { font: 600 13px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; color: var(--mut); margin: 0; }
+    label.lab { font: 600 12px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: 0.07em; color: var(--mut); display: block; margin-bottom: 4px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    textarea, input[type="text"], input[type="password"], input[type="url"], input[type="search"], select {
+      width: 100%; font: inherit; color: var(--ink); background: var(--bg);
+      border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px;
+    }
+    textarea { resize: vertical; }
+    textarea#problem { font-size: 17px; line-height: 1.6; min-height: 11rem; }
+    textarea#notes { min-height: 6.5rem; }
+    textarea#manual-svg { min-height: 4.5rem; font: 400 13px/1.4 var(--font-mono); background: var(--surface); }
+    textarea::placeholder, input::placeholder { color: var(--mut); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .hint { margin: 0; font-size: 13px; color: var(--mut); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .btn {
+      font: 600 14px/1 var(--font-body); border-radius: 6px; padding: 11px 16px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .btn.danger:hover { border-color: var(--err); color: var(--err); }
+    .btn:disabled { opacity: 0.6; cursor: progress; }
+    .btn.small { padding: 8px 12px; font-size: 13px; }
+
+    /* Aviso de coincidencia en base de datos */
+    .match-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 8px;
+      background: color-mix(in srgb, var(--ok) 12%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--ok) 40%, var(--line));
+      color: var(--ink); font-size: 13px;
+    }
+    .match-banner strong { color: var(--ok); }
+
+    /* Barra de selección de IA */
+    .ai-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      padding: 10px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line);
+    }
+    .ai-bar select { flex: 1 1 220px; background: var(--surface); font-weight: 500; padding: 8px 10px; }
+    .ai-badge {
+      font: 500 11px/1 var(--font-mono); padding: 5px 8px; border-radius: 999px;
+      background: var(--soft); color: var(--accent); white-space: nowrap;
+    }
+    .ai-badge.warn { background: color-mix(in srgb, var(--err) 14%, transparent); color: var(--err); }
+    .ai-badge.ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+
+    /* Panel desplegable de configuración de API */
+    .ai-drawer {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .ai-grid { grid-template-columns: 1fr; } }
+    .key-wrap { display: flex; gap: 6px; }
+    .key-wrap input { flex: 1; font-family: var(--font-mono); font-size: 13px; }
+
+    /* Dropzone */
+    .drop {
+      display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+      border: 1.5px dashed var(--line); border-radius: 8px; padding: 18px 12px; cursor: pointer;
+      background: var(--bg); color: var(--mut);
+    }
+    .drop strong { color: var(--ink); font-weight: 600; }
+    .drop:hover, .drop.over { border-color: var(--accent); background: var(--soft); }
+    .drop:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    ul.files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    ul.files li {
+      display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center;
+      border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px;
+    }
+    .thumb {
+      width: 44px; height: 44px; border-radius: 4px; background: var(--soft); color: var(--accent);
+      display: grid; place-items: center; font: 500 11px/1 var(--font-mono); overflow: hidden;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fname { font-weight: 500; overflow-wrap: anywhere; line-height: 1.3; }
+    .fmeta { font: 400 12px/1.4 var(--font-mono); color: var(--mut); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+    .fmeta label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .x { background: none; border: 0; color: var(--mut); font-size: 20px; line-height: 1; cursor: pointer; padding: 6px 8px; border-radius: 4px; }
+    .x:hover { color: var(--err); }
+
+    /* Hoja de representación */
+    #rep-panel { display: flex; flex-direction: column; gap: 14px; }
+    .rep-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+    .rep-head h2 { margin-right: auto; }
+    .chip { font: 500 12px/1 var(--font-mono); padding: 4px 8px; border-radius: 999px; background: var(--soft); color: var(--ink); }
+
+    /* Flujo manual integrado dentro de Representación */
+    .manual-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .manual-step { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .manual-step-title { font: 600 13px/1.3 var(--font-display); color: var(--ink); margin-right: 4px; }
+    .copy-pill {
+      font: 500 12px/1 var(--font-mono); color: var(--ok);
+      background: color-mix(in srgb, var(--ok) 14%, transparent);
+      padding: 5px 9px; border-radius: 999px;
+    }
+    .manual-paste-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: stretch; }
+    @media (max-width: 640px) { .manual-paste-grid { grid-template-columns: 1fr; } }
+    .manual-paste-actions { display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+    @media (max-width: 640px) {
+      .manual-paste-actions { flex-direction: row; }
+      .manual-paste-actions .btn { flex: 1; }
+    }
+
+    .paper {
+      min-height: 260px; border: 1px solid var(--line); border-radius: 10px; padding: 14px; color: var(--ink);
+      background-color: var(--surface);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      display: grid; place-items: center;
+    }
+    .paper .msg { max-width: 56ch; text-align: center; background: var(--surface); padding: 12px 16px; border-radius: 6px; margin: 0; border: 1px solid var(--line); }
+    .paper .msg.err { color: var(--err); border-color: color-mix(in srgb, var(--err) 40%, var(--line)); }
+    .paper svg { width: 100%; max-width: 760px; height: auto; color: var(--ink); background: var(--surface); border-radius: 6px; }
+    .paper svg text, .db-thumb svg text { fill: currentColor; stroke: none; font-family: var(--font-body); }
+    .paper svg .acc-s, .db-thumb svg .acc-s { stroke: var(--accent); }
+    .paper svg .acc-f, .db-thumb svg .acc-f { fill: var(--accent); }
+    .paper svg .mut-s, .db-thumb svg .mut-s { stroke: var(--mut); }
+    .paper svg .mut-f, .db-thumb svg .mut-f { fill: var(--mut); }
+    .paper svg .soft-f, .db-thumb svg .soft-f { fill: var(--soft); }
+    .paper svg text.acc-f, .db-thumb svg text.acc-f { fill: var(--accent); }
+    .paper svg text.mut-f, .db-thumb svg text.mut-f { fill: var(--mut); }
+    .rep-note { margin: 0; color: var(--mut); max-width: 80ch; }
+    #status { margin: 0; font-size: 13px; color: var(--mut); min-height: 1.2em; }
+    #status.err { color: var(--err); }
+
+    /* Panel Base de Datos / Biblioteca */
+    #db-panel { border: 1.5px solid var(--accent); }
+    .db-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .db-toolbar input[type="search"] { flex: 1 1 240px; }
+    .db-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .db-item {
+      border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
+      padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .db-thumb {
+      height: 145px; border: 1px solid var(--line); border-radius: 6px; padding: 6px;
+      background-color: var(--surface);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 16px 16px;
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .db-thumb svg { width: 100%; height: 100%; max-height: 130px; color: var(--ink); }
+    .db-prob {
+      font-weight: 500; font-size: 14px; line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .db-meta {
+      font: 400 11px/1.3 var(--font-mono); color: var(--mut);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px;
+    }
+    .db-item-actions { display: flex; gap: 6px; margin-top: auto; }
+    .db-item-actions .btn { flex: 1; }
+    .db-item-actions .btn.danger { flex: 0 0 auto; }
+
+    .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; vertical-align: -2px; margin-right: 8px; }
+    @media (prefers-reduced-motion: no-preference) { .spin { animation: sp 0.8s linear infinite; } }
+    @keyframes sp { to { transform: rotate(360deg); } }
+
+    .card[aria-labelledby="h-prob"] {
+      border: 2px solid var(--accent); padding: 24px; gap: 14px;
+      box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    .card[aria-labelledby="h-prob"] h2 { font-size: 18px; color: var(--accent); letter-spacing: 0.06em; }
+    textarea#problem {
+      font-size: 19px; line-height: 1.65; min-height: 13rem; padding: 16px 18px;
+      background: var(--surface); border: 2px solid var(--line);
+    }
+    textarea#problem:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+  </style>
+</head>
+<body>
+
+<main class="wrap">
+  <header class="top">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 34V6M6 34h28"/><path d="M10 30c6-1 8-8 12-14s7-6 10-8" />
+      <circle cx="22" cy="16" r="2.2" fill="currentColor" stroke="none"/>
+    </svg>
+    <div class="top-text">
+      <h1>Cuaderno de problemas</h1>
+      <p class="lede">Escribe el problema, represéntalo con IA y guárdalo en tu base de datos para reutilizarlo al instante.</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="open-db" type="button" aria-expanded="false">📚 Base de datos <span class="chip" id="db-count">0</span></button>
+    </div>
+  </header>
+
+  <!-- Panel de Base de Datos de Problemas -->
+  <section id="db-panel" class="card" aria-labelledby="h-db" hidden>
+    <div class="rep-head">
+      <h2 id="h-db">Base de datos de problemas</h2>
+      <button class="btn small" id="db-export" type="button" title="Descargar copia de seguridad en JSON">⬇ Exportar JSON</button>
+      <button class="btn small" id="db-import" type="button" title="Cargar problemas desde un archivo JSON">⬆ Importar JSON</button>
+      <input class="sr" id="db-import-file" type="file" accept=".json,application/json">
+      <button class="btn small" id="close-db" type="button">Cerrar</button>
+    </div>
+    <div class="db-toolbar">
+      <label class="sr" for="db-search">Buscar en la base de datos</label>
+      <input id="db-search" type="search" placeholder="Buscar por enunciado, notas o tipo de dibujo…">
+    </div>
+    <div class="db-grid" id="db-list"></div>
+    <p class="hint" id="db-empty" hidden>Aún no hay problemas guardados. Cuando generes una representación, se almacenará aquí automáticamente.</p>
+  </section>
+
+  <div class="cols">
+    <section class="card" aria-labelledby="h-prob">
+      <h2 id="h-prob">Problema</h2>
+      <label class="sr" for="problem">Enunciado del problema</label>
+      <textarea id="problem" placeholder="Escribe aquí el enunciado, por ejemplo: «Representa y = x^2 − 4 y halla dónde corta al eje x»."></textarea>
+      <p class="hint" id="example-hint" hidden>Este enunciado es un ejemplo. Bórralo y escribe el tuyo.</p>
+
+      <!-- Aviso si el enunciado ya existe en la BD -->
+      <div class="match-banner" id="db-match-banner" hidden>
+        <span><strong>✓ Guardado en base de datos:</strong> ya tienes una representación para este enunciado.</span>
+        <button class="btn small primary" id="load-match-btn" type="button">Cargar representación</button>
+      </div>
+
+      <!-- Selector de plataforma de IA -->
+      <div class="ai-bar">
+        <label class="sr" for="ai-provider">Plataforma de IA</label>
+        <select id="ai-provider">
+          <option value="manual">Modo Manual (Sin API: copiar/pegar)</option>
+          <option value="gemini">Google Gemini (API)</option>
+          <option value="openai">OpenAI / ChatGPT (API)</option>
+          <option value="anthropic">Anthropic Claude (API)</option>
+          <option value="openrouter">OpenRouter (Multi-modelo API)</option>
+          <option value="custom">Ollama / API compatible con OpenAI</option>
+          <option value="claude_artifact" id="opt-artifact" hidden>Claude integrado (Artefacto)</option>
+        </select>
+        <span class="ai-badge" id="ai-badge">Copiar / Pegar</span>
+        <button class="btn small" id="toggle-ai" type="button" aria-expanded="false" hidden>⚙ Configurar API</button>
+      </div>
+
+      <!-- Configuración de API -->
+      <div class="ai-drawer" id="ai-drawer" hidden>
+        <div class="ai-grid">
+          <div id="key-group">
+            <label class="lab" for="ai-key">Clave API (API Key)</label>
+            <div class="key-wrap">
+              <input id="ai-key" type="password" autocomplete="off" placeholder="Pega tu API Key aquí…">
+              <button class="btn small" id="toggle-key" type="button" title="Mostrar u ocultar clave">👁</button>
+            </div>
+          </div>
+          <div>
+            <label class="lab" for="ai-model">Modelo</label>
+            <input id="ai-model" type="text" list="model-suggestions" placeholder="Ej. gemini-2.5-flash">
+            <datalist id="model-suggestions"></datalist>
+          </div>
+        </div>
+        <div id="endpoint-group" hidden>
+          <label class="lab" for="ai-endpoint">URL del Endpoint (compatible con OpenAI Chat Completions)</label>
+          <input id="ai-endpoint" type="url" placeholder="http://localhost:11434/v1/chat/completions">
+        </div>
+        <p class="hint" id="provider-help">
+          Tu clave se guarda únicamente en este navegador (<code>localStorage</code>) y viaja directo desde tu equipo al proveedor seleccionado.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="go" type="button">Ver representación</button>
+        <span class="hint">Si el problema ya está en tu base de datos, se cargará al instante.</span>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+
+    <aside class="card" aria-labelledby="h-docs">
+      <h2 id="h-docs">Documentación</h2>
+      <label class="drop" id="drop" for="filein">
+        <strong>Suelta archivos aquí o pulsa para elegirlos</strong>
+        <span>PDF, imágenes, texto (.txt, .md, .csv, .json, .tex)</span>
+        <input class="sr" id="filein" type="file" multiple accept="image/*,.pdf,.txt,.md,.csv,.json,.tex">
+      </label>
+      <ul class="files" id="files" aria-live="polite"></ul>
+      <p class="hint" id="files-hint" hidden>Las plataformas multimodales (Gemini, OpenAI, Claude, OpenRouter) leen las imágenes y archivos de texto marcados. Los PDF quedan en la lista como referencia: copia los pasajes útiles en las notas.</p>
+      <label class="lab" for="notes">Notas de apoyo</label>
+      <textarea id="notes" placeholder="Datos conocidos, fórmulas, ideas de resolución, restricciones…"></textarea>
+    </aside>
+  </div>
+
+  <!-- Cuadro de Representación -->
+  <section id="rep-panel" class="card" aria-labelledby="h-rep" hidden>
+    <div class="rep-head">
+      <h2 id="h-rep">Representación</h2>
+      <span class="chip" id="source" hidden></span>
+      <button class="btn small" id="save-db" type="button" hidden>💾 Guardar en BD</button>
+      <button class="btn small" id="dl-svg" type="button" hidden>⬇ SVG</button>
+      <button class="btn small" id="toggle-manual-box" type="button" hidden>Ocultar panel manual</button>
+      <button class="btn small" id="stop" type="button" hidden>Detener</button>
+      <button class="btn small" id="regen" type="button">Volver a dibujar</button>
+      <button class="btn small" id="close" type="button">Cerrar</button>
+    </div>
+
+    <!-- Barra de llamada manual integrada en el cuadro de representación -->
+    <div class="manual-box" id="manual-box" hidden>
+      <div class="manual-step">
+        <span class="manual-step-title">1. Envía el problema a tu IA:</span>
+        <button class="btn small primary" id="copy-prompt" type="button">📋 Copiar prompt</button>
+        <a class="btn small" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a>
+        <a class="btn small" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a>
+        <a class="btn small" href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a>
+        <a class="btn small" href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek ↗</a>
+        <span class="copy-pill" id="copy-feedback" hidden>✓ Prompt copiado</span>
+      </div>
+
+      <div>
+        <label class="lab" for="manual-svg">2. Pega aquí la respuesta de la IA (se dibujará y guardará automáticamente)</label>
+        <div class="manual-paste-grid">
+          <textarea id="manual-svg" placeholder="Pega aquí la respuesta completa que te haya devuelto la IA (<svg>...</svg> + explicación)…"></textarea>
+          <div class="manual-paste-actions">
+            <button class="btn primary" id="render-manual" type="button">Dibujar</button>
+            <button class="btn small" id="clear-manual" type="button">Limpiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="paper" id="rep" aria-live="polite"></div>
+    <p class="rep-note" id="rep-note"></p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  /* ---------- Capa de Base de Datos (IndexedDB + respaldo en localStorage) ---------- */
+  var DB_NAME = "CuadernoProblemasDB";
+  var DB_STORE = "problemas";
+  var FALLBACK_KEY = "cp.database.v1";
+  var dbCache = [];
+
+  function normProblem(txt) {
+    return (txt || "").trim().replace(/\s+/g, " ").toLowerCase();
+  }
+
+  var cpDB = {
+    _db: null,
+    open: function () {
+      var self = this;
+      if (self._db) return Promise.resolve(self._db);
+      return new Promise(function (resolve) {
+        if (!window.indexedDB) { resolve(null); return; }
+        try {
+          var req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = function (e) {
+            var db = e.target.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) {
+              var os = db.createObjectStore(DB_STORE, { keyPath: "id" });
+              os.createIndex("normKey", "normKey", { unique: false });
+              os.createIndex("updatedAt", "updatedAt", { unique: false });
+            }
+          };
+          req.onsuccess = function (e) { self._db = e.target.result; resolve(self._db); };
+          req.onerror = function () { resolve(null); };
+        } catch (e) { resolve(null); }
+      });
+    },
+    getAll: async function () {
+      var db = await this.open();
+      if (!db) {
+        try { dbCache = JSON.parse(store.get(FALLBACK_KEY) || "[]"); } catch (e) { dbCache = []; }
+        dbCache.sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+        return dbCache;
+      }
+      return new Promise(function (resolve) {
+        var tx = db.transaction(DB_STORE, "readonly");
+        var req = tx.objectStore(DB_STORE).getAll();
+        req.onsuccess = function () {
+          dbCache = (req.result || []).sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+          resolve(dbCache);
+        };
+        req.onerror = function () { resolve(dbCache); };
+      });
+    },
+    upsert: async function (entry) {
+      await this.getAll();
+      var nk = normProblem(entry.problem);
+      if (!nk || !entry.svg) return null;
+      var existing = dbCache.find(function (item) { return item.normKey === nk; });
+      var record = {
+        id: existing ? existing.id : ("prob_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+        normKey: nk,
+        problem: entry.problem.trim(),
+        notes: (entry.notes || "").trim(),
+        svg: entry.svg,
+        explanation: (entry.explanation || "").trim(),
+        source: entry.source || "Guardado",
+        updatedAt: Date.now()
+      };
+      var db = await this.open();
+      if (!db) {
+        dbCache = dbCache.filter(function (i) { return i.id !== record.id; });
+        dbCache.unshift(record);
+        store.set(FALLBACK_KEY, JSON.stringify(dbCache));
+        return record;
+      }
+      return new Promise(function (resolve) {
+        var tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).put(record);
+        tx.oncomplete = function () { resolve(record); };
+        tx.onerror = function () { resolve(record); };
+      });
+    },
+    remove: async function (id) {
+      var db = await this.open();
+      if (!db) {
+        dbCache = dbCache.filter(function (i) { return i.id !== id; });
+        store.set(FALLBACK_KEY, JSON.stringify(dbCache));
+        return;
+      }
+      return new Promise(function (resolve) {
+        var tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).delete(id);
+        tx.oncomplete = function () { resolve(); };
+        tx.onerror = function () { resolve(); };
+      });
+    },
+    findByProblem: function (txt) {
+      var nk = normProblem(txt);
+      if (!nk) return null;
+      return dbCache.find(function (i) { return i.normKey === nk; }) || null;
+    }
+  };
+
+  /* ---------- Configuración de plataformas de IA ---------- */
+  var hasClaudeArtifact = !!(window.claude && typeof window.claude.use === "function");
+  if (hasClaudeArtifact) $("opt-artifact").hidden = false;
+
+  var PROVIDERS = {
+    manual: {
+      name: "Modo Manual",
+      defaultModel: "",
+      models: [],
+      needsKey: false,
+      needsEndpoint: false,
+      help: ""
+    },
+    gemini: {
+      name: "Google Gemini",
+      defaultModel: "gemini-2.5-flash",
+      models: ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"],
+      needsKey: true,
+      needsEndpoint: false,
+      help: "Obtén tu clave en Google AI Studio (aistudio.google.com). Soporta imágenes y texto."
+    },
+    openai: {
+      name: "OpenAI",
+      defaultModel: "gpt-4o",
+      models: ["gpt-4o", "gpt-4o-mini", "o4-mini", "gpt-4.1"],
+      needsKey: true,
+      needsEndpoint: false,
+      help: "Usa tu clave de platform.openai.com. Soporta imágenes adjuntas y diagramas complejos."
+    },
+    anthropic: {
+      name: "Anthropic Claude",
+      defaultModel: "claude-sonnet-4-5",
+      models: ["claude-sonnet-4-5", "claude-haiku-4-5", "claude-3-7-sonnet-latest"],
+      needsKey: true,
+      needsEndpoint: false,
+      help: "Usa tu clave de console.anthropic.com. Soporta imágenes y razonamiento geométrico."
+    },
+    openrouter: {
+      name: "OpenRouter",
+      defaultModel: "google/gemini-2.5-flash",
+      models: ["google/gemini-2.5-flash", "anthropic/claude-sonnet-4", "openai/gpt-4o", "deepseek/deepseek-chat-v3-0324", "qwen/qwen2.5-vl-72b-instruct"],
+      needsKey: true,
+      needsEndpoint: false,
+      help: "Conecta decenas de modelos (DeepSeek, Qwen, Claude, Gemini, GPT) con una sola clave de openrouter.ai."
+    },
+    custom: {
+      name: "Ollama / Endpoint OpenAI",
+      defaultModel: "qwen2.5:14b",
+      models: ["qwen2.5:14b", "llama3.2-vision", "gemma3:12b", "deepseek-r1:14b"],
+      defaultEndpoint: "http://localhost:11434/v1/chat/completions",
+      needsKey: false,
+      needsEndpoint: true,
+      help: "Para Ollama local (ejecuta con OLLAMA_ORIGINS=\"*\"), LM Studio, Groq o DeepSeek API. La clave API es opcional."
+    },
+    claude_artifact: {
+      name: "Claude integrado",
+      defaultModel: "",
+      models: [],
+      needsKey: false,
+      needsEndpoint: false,
+      help: ""
+    }
+  };
+
+  var aiProvider = $("ai-provider");
+  var aiKey = $("ai-key");
+  var aiModel = $("ai-model");
+  var aiEndpoint = $("ai-endpoint");
+  var aiDrawer = $("ai-drawer");
+  var aiBadge = $("ai-badge");
+  var manualBox = $("manual-box");
+
+  var savedProvider = store.get("cp.ai.provider") || (hasClaudeArtifact ? "claude_artifact" : "manual");
+  if (!PROVIDERS[savedProvider] || (savedProvider === "claude_artifact" && !hasClaudeArtifact)) {
+    savedProvider = "manual";
+  }
+  aiProvider.value = savedProvider;
+
+  function loadProviderSettings(p) {
+    var cfg = PROVIDERS[p];
+    aiKey.value = store.get("cp.ai.key." + p) || "";
+    aiModel.value = store.get("cp.ai.model." + p) || cfg.defaultModel || "";
+    aiEndpoint.value = store.get("cp.ai.endpoint." + p) || cfg.defaultEndpoint || "";
+
+    var dl = $("model-suggestions");
+    dl.textContent = "";
+    (cfg.models || []).forEach(function (m) {
+      var opt = document.createElement("option");
+      opt.value = m;
+      dl.appendChild(opt);
+    });
+
+    var isManual = p === "manual";
+    var isArtifact = p === "claude_artifact";
+    $("toggle-ai").hidden = isManual || isArtifact;
+    if (isManual || isArtifact) {
+      aiDrawer.hidden = true;
+      $("toggle-ai").setAttribute("aria-expanded", "false");
+    }
+    $("endpoint-group").hidden = !cfg.needsEndpoint;
+    $("provider-help").textContent = cfg.help;
+
+    manualBox.hidden = !isManual;
+    $("toggle-manual-box").hidden = !isManual;
+    if (isManual) $("toggle-manual-box").textContent = "Ocultar panel manual";
+
+    updateBadge();
+  }
+
+  function saveProviderSettings() {
+    var p = aiProvider.value;
+    store.set("cp.ai.provider", p);
+    store.set("cp.ai.key." + p, aiKey.value.trim());
+    store.set("cp.ai.model." + p, aiModel.value.trim());
+    store.set("cp.ai.endpoint." + p, aiEndpoint.value.trim());
+    updateBadge();
+  }
+
+  function updateBadge() {
+    var p = aiProvider.value;
+    var cfg = PROVIDERS[p];
+    aiBadge.className = "ai-badge";
+    if (p === "claude_artifact") {
+      aiBadge.textContent = "Conectado";
+      aiBadge.classList.add("ok");
+    } else if (p === "manual") {
+      aiBadge.textContent = "Copiar / Pegar";
+    } else if (cfg.needsKey && !aiKey.value.trim()) {
+      aiBadge.textContent = "Falta API Key";
+      aiBadge.classList.add("warn");
+    } else {
+      aiBadge.textContent = aiModel.value.trim() || "Listo";
+      aiBadge.classList.add("ok");
+    }
+  }
+
+  aiProvider.addEventListener("change", function () {
+    loadProviderSettings(aiProvider.value);
+    saveProviderSettings();
+    if (PROVIDERS[aiProvider.value].needsKey && !aiKey.value.trim()) {
+      aiDrawer.hidden = false;
+      $("toggle-ai").setAttribute("aria-expanded", "true");
+    }
+  });
+  [aiKey, aiModel, aiEndpoint].forEach(function (el) {
+    el.addEventListener("input", saveProviderSettings);
+  });
+
+  $("toggle-ai").addEventListener("click", function () {
+    var open = aiDrawer.hidden;
+    aiDrawer.hidden = !open;
+    $("toggle-ai").setAttribute("aria-expanded", String(open));
+  });
+  $("toggle-key").addEventListener("click", function () {
+    aiKey.type = aiKey.type === "password" ? "text" : "password";
+  });
+
+  loadProviderSettings(savedProvider);
+
+  /* ---------- Problema y persistencia ---------- */
+  var EXAMPLE = "Una escalera de 5 m se apoya en una pared vertical. El pie de la escalera está a 3 m de la pared. ¿A qué altura de la pared llega la escalera y qué ángulo forma con el suelo?";
+  var problem = $("problem"), notes = $("notes");
+  var saved = store.get("cp.problem");
+  problem.value = saved !== null ? saved : EXAMPLE;
+  notes.value = store.get("cp.notes") || "";
+
+  function syncHint() {
+    $("example-hint").hidden = problem.value !== EXAMPLE;
+    var match = cpDB.findByProblem(problem.value);
+    $("db-match-banner").hidden = !match;
+  }
+
+  var t;
+  function persist() {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      store.set("cp.problem", problem.value);
+      store.set("cp.notes", notes.value);
+    }, 300);
+  }
+  problem.addEventListener("input", function () { syncHint(); persist(); });
+  notes.addEventListener("input", persist);
+
+  /* ---------- Documentación ---------- */
+  var files = [], nextId = 1;
+  var TEXT_EXT = /\.(txt|md|csv|json|tex)$/i;
+  function kindOf(f) {
+    if (/^image\//.test(f.type)) return "image";
+    if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) return "pdf";
+    if (/^text\//.test(f.type) || TEXT_EXT.test(f.name)) return "text";
+    return "other";
+  }
+  function fmtSize(n) {
+    return n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(0) + " KB" : (n / 1048576).toFixed(1) + " MB";
+  }
+
+  function addFiles(list) {
+    Array.prototype.forEach.call(list, function (f) {
+      var k = kindOf(f);
+      files.push({
+        id: nextId++,
+        file: f,
+        kind: k,
+        include: k === "image" || k === "text",
+        url: k === "image" ? URL.createObjectURL(f) : null
+      });
+    });
+    renderFiles();
+  }
+
+  function renderFiles() {
+    var ul = $("files");
+    ul.textContent = "";
+    files.forEach(function (it) {
+      var li = document.createElement("li");
+      var th = document.createElement("div"); th.className = "thumb";
+      if (it.url) {
+        var im = document.createElement("img"); im.src = it.url; im.alt = ""; th.appendChild(im);
+      } else {
+        th.textContent = it.kind === "pdf" ? "PDF" : it.kind === "text" ? "TXT" : "FILE";
+      }
+      var mid = document.createElement("div");
+      var nm = document.createElement("div"); nm.className = "fname"; nm.textContent = it.file.name;
+      var meta = document.createElement("div"); meta.className = "fmeta";
+      var sz = document.createElement("span"); sz.textContent = fmtSize(it.file.size); meta.appendChild(sz);
+
+      if (it.kind === "image" || it.kind === "text") {
+        var lb = document.createElement("label");
+        var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = it.include;
+        cb.addEventListener("change", function () { it.include = cb.checked; });
+        lb.appendChild(cb); lb.appendChild(document.createTextNode("Enviar a la IA"));
+        meta.appendChild(lb);
+      } else {
+        var sp = document.createElement("span");
+        sp.textContent = it.kind === "pdf" ? "Solo consulta" : "No se lee";
+        meta.appendChild(sp);
+      }
+      mid.appendChild(nm); mid.appendChild(meta);
+
+      var x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "×";
+      x.setAttribute("aria-label", "Quitar " + it.file.name);
+      x.addEventListener("click", function () {
+        if (it.url) URL.revokeObjectURL(it.url);
+        files = files.filter(function (o) { return o !== it; });
+        renderFiles();
+      });
+      li.appendChild(th); li.appendChild(mid); li.appendChild(x);
+      ul.appendChild(li);
+    });
+    $("files-hint").hidden = files.length === 0;
+  }
+
+  $("filein").addEventListener("change", function (e) { addFiles(e.target.files); e.target.value = ""; });
+  var drop = $("drop");
+  ["dragenter", "dragover"].forEach(function (n) {
+    drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave", "drop"].forEach(function (n) {
+    drop.addEventListener(n, function (e) { e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function (e) {
+    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  });
+
+  /* ---------- Utilidades SVG y multimedia ---------- */
+  var panel = $("rep-panel"), rep = $("rep"), repNote = $("rep-note"), status = $("status");
+  var ctl = null, lastSig = null, busy = false, copyTimer = null;
+  var currentRendered = null; /* Guarda el estado del SVG activo para poder guardarlo o descargarlo */
+
+  function setStatus(msg, isErr) { status.textContent = msg || ""; status.className = isErr ? "err" : ""; }
+  function showMsg(text, isErr, spin) {
+    rep.textContent = "";
+    currentRendered = null;
+    $("save-db").hidden = true;
+    $("dl-svg").hidden = true;
+    var p = document.createElement("p"); p.className = "msg" + (isErr ? " err" : "");
+    if (spin) { var s = document.createElement("span"); s.className = "spin"; p.appendChild(s); }
+    p.appendChild(document.createTextNode(text));
+    rep.appendChild(p);
+  }
+  function setSource(txt) { var c = $("source"); c.hidden = !txt; c.textContent = txt || ""; }
+  function setBusy(b) {
+    busy = b;
+    $("go").disabled = b; $("regen").disabled = b; $("stop").hidden = !b;
+    $("go").textContent = b ? "Dibujando…" : "Ver representación";
+  }
+
+  function cleanSvg(src) {
+    var normalized = (src || "").trim();
+    if (!/<svg[^>]+xmlns=/i.test(normalized)) {
+      normalized = normalized.replace(/<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+    }
+    var doc = new DOMParser().parseFromString(normalized, "image/svg+xml");
+    if (doc.querySelector("parsererror")) return null;
+    var svg = doc.documentElement;
+    if (!svg || svg.nodeName.toLowerCase() !== "svg") return null;
+    var bad = svg.querySelectorAll("script,foreignObject,iframe,object,embed,link,style,image,a,use,animate,set,animateTransform,animateMotion");
+    Array.prototype.forEach.call(bad, function (n) { n.remove(); });
+    var all = [svg].concat(Array.prototype.slice.call(svg.querySelectorAll("*")));
+    all.forEach(function (el) {
+      Array.prototype.slice.call(el.attributes).forEach(function (a) {
+        var n = a.name.toLowerCase(), v = a.value;
+        if (/^on/.test(n) || /href$/.test(n) || (n === "style" && /url\(|@import|expression/i.test(v))) el.removeAttribute(a.name);
+        if (/javascript:/i.test(v)) el.removeAttribute(a.name);
+      });
+    });
+    if (!svg.getAttribute("viewBox")) svg.setAttribute("viewBox", "0 0 640 420");
+    svg.removeAttribute("width"); svg.removeAttribute("height");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Representación del problema");
+    return new XMLSerializer().serializeToString(svg);
+  }
+
+  function drawSvg(markup, sourceLabel, explanationText) {
+    rep.textContent = "";
+    rep.innerHTML = markup;
+    currentRendered = {
+      svg: markup,
+      source: sourceLabel || "",
+      explanation: explanationText || ""
+    };
+    $("save-db").hidden = false;
+    $("save-db").textContent = "💾 Guardar en BD";
+    $("dl-svg").hidden = false;
+  }
+
+  async function saveCurrentToDB(showFeedback) {
+    if (!currentRendered || !currentRendered.svg || !problem.value.trim()) return;
+    await cpDB.upsert({
+      problem: problem.value,
+      notes: notes.value,
+      svg: currentRendered.svg,
+      explanation: repNote.textContent || currentRendered.explanation,
+      source: currentRendered.source
+    });
+    await refreshDBUI();
+    syncHint();
+    if (showFeedback) {
+      $("save-db").textContent = "✓ Guardado";
+      setTimeout(function () {
+        if (!$("save-db").hidden) $("save-db").textContent = "💾 Guardar en BD";
+      }, 2500);
+    }
+  }
+
+  async function renderAiTextResponse(rawText, sourceLabel, autoSave) {
+    var m = rawText.match(/<svg[\s\S]*?<\/svg>/i);
+    var markup = m ? cleanSvg(m[0]) : null;
+    if (!markup) {
+      showMsg("No se encontró un dibujo SVG válido en la respuesta. Revisa el texto inferior o vuelve a intentarlo.", true);
+      repNote.textContent = rawText.replace(/```[a-z]*/gi, "").trim().slice(0, 700);
+      return false;
+    }
+    var explanation = rawText.replace(m[0], "").replace(/```[a-z]*/gi, "").replace(/```/g, "").trim();
+    drawSvg(markup, sourceLabel, explanation);
+    setSource(sourceLabel);
+    repNote.textContent = explanation;
+    lastSig = sigNow();
+    if (autoSave) {
+      await saveCurrentToDB(true);
+    }
+    return true;
+  }
+
+  function loadRecordIntoWorkbench(rec) {
+    var safeSvg = cleanSvg(rec.svg);
+    if (!safeSvg) return;
+    problem.value = rec.problem;
+    notes.value = rec.notes || "";
+    persist();
+    syncHint();
+
+    panel.hidden = false;
+    drawSvg(safeSvg, rec.source, rec.explanation);
+    setSource("BD · " + (rec.source || "Guardado"));
+    repNote.textContent = rec.explanation || "";
+    lastSig = sigNow();
+    setStatus("Representación cargada desde tu base de datos.");
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function fileToBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () {
+        var dataUrl = r.result;
+        var comma = dataUrl.indexOf(",");
+        resolve({
+          mimeType: file.type || "image/png",
+          base64: dataUrl.slice(comma + 1),
+          dataUrl: dataUrl
+        });
+      };
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- Gráfica local de funciones y = f(x) ---------- */
+  function compile(src) {
+    var s = src.toLowerCase().replace(/\s+/g, "").replace(/,/g, ".").replace(/π/g, "pi")
+      .replace(/\^/g, "**").replace(/[·×]/g, "*").replace(/÷/g, "/").replace(/[−–]/g, "-");
+    var rest = s.replace(/sin|cos|tan|sqrt|abs|ln|log|exp|pi|x/g, "");
+    if (!/^[0-9.+\-*/()]*$/.test(rest) || !s) return null;
+    s = s.replace(/(^|\()-/g, "$10-");
+    s = s.replace(/(\d|\)|x|pi)(?=x|pi|sin|cos|tan|sqrt|abs|ln|log|exp|\()/g, "$1*");
+    s = s.replace(/pi/g, "Math.PI").replace(/(sin|cos|tan|sqrt|abs|exp)/g, "Math.$1").replace(/log/g, "Math.log10").replace(/ln/g, "Math.log");
+    try { var f = new Function("x", '"use strict";return (' + s + ");"); f(1); return f; } catch (e) { return null; }
+  }
+  function niceStep(r) { var raw = r / 6, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
+  function fmt(v) { return String(+v.toPrecision(4)); }
+  function localPlot(text) {
+    var m = text.match(/(?:\by|\bf\s*\(\s*x\s*\)|\bg\s*\(\s*x\s*\))\s*=\s*([^\n;]+)/i);
+    if (!m) return null;
+    var expr = m[1].trim().replace(/[.,:;?!\s]+$/, "");
+    var f = compile(expr);
+    if (!f) return null;
+    var W = 640, H = 420, pl = 48, pr = 16, pt = 16, pb = 32, xmin = -10, xmax = 10, N = 600, ys = [], xs = [];
+    for (var i = 0; i <= N; i++) {
+      var x = xmin + (xmax - xmin) * i / N, y;
+      try { y = f(x); } catch (e) { y = NaN; }
+      xs.push(x); ys.push(isFinite(y) ? y : NaN);
+    }
+    var fin = ys.filter(function (v) { return Math.abs(v) < 1e6; }).sort(function (a, b) { return a - b; });
+    if (fin.length < 5) return null;
+    var lo = fin[Math.floor(fin.length * 0.03)], hi = fin[Math.ceil(fin.length * 0.97) - 1];
+    if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+    var py = (hi - lo) * 0.15; lo -= py; hi += py;
+    var X = function (x) { return pl + (x - xmin) / (xmax - xmin) * (W - pl - pr); };
+    var Y = function (y) { return H - pb - (y - lo) / (hi - lo) * (H - pt - pb); };
+    var out = '<svg viewBox="0 0 ' + W + " " + H + '" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="lp-clip"><rect x="' + pl + '" y="' + pt + '" width="' + (W - pl - pr) + '" height="' + (H - pt - pb) + '"/></clipPath></defs>';
+    var sx = niceStep(xmax - xmin), sy = niceStep(hi - lo), g = "", v;
+    for (v = Math.ceil(xmin / sx) * sx; v <= xmax + 1e-9; v += sx) {
+      g += '<line class="mut-s" stroke-opacity=".3" x1="' + X(v) + '" y1="' + pt + '" x2="' + X(v) + '" y2="' + (H - pb) + '"/><text class="mut-f" font-size="12" text-anchor="middle" x="' + X(v) + '" y="' + (H - pb + 16) + '">' + fmt(v) + "</text>";
+    }
+    for (v = Math.ceil(lo / sy) * sy; v <= hi + 1e-9; v += sy) {
+      g += '<line class="mut-s" stroke-opacity=".3" x1="' + pl + '" y1="' + Y(v) + '" x2="' + (W - pr) + '" y2="' + Y(v) + '"/><text class="mut-f" font-size="12" text-anchor="end" x="' + (pl - 6) + '" y="' + (Y(v) + 4) + '">' + fmt(v) + "</text>";
+    }
+    out += g;
+    var ay = lo < 0 && hi > 0 ? Y(0) : H - pb, ax = X(0);
+    out += '<line stroke="currentColor" stroke-width="1.5" x1="' + pl + '" y1="' + ay + '" x2="' + (W - pr) + '" y2="' + ay + '"/><line stroke="currentColor" stroke-width="1.5" x1="' + ax + '" y1="' + pt + '" x2="' + ax + '" y2="' + (H - pb) + '"/>';
+    var d = "", pen = false, R = hi - lo;
+    for (i = 0; i <= N; i++) {
+      var yy = ys[i];
+      if (isNaN(yy) || yy < lo - R || yy > hi + R) { pen = false; continue; }
+      d += (pen ? "L" : "M") + X(xs[i]).toFixed(1) + " " + Y(yy).toFixed(1); pen = true;
+    }
+    out += '<path class="acc-s" clip-path="url(#lp-clip)" fill="none" stroke-width="2.5" stroke-linejoin="round" d="' + d + '"/>';
+    out += '<text font-size="14" font-style="italic" x="' + (W - pr - 4) + '" y="' + (ay - 6) + '" text-anchor="end">x</text><text font-size="14" font-style="italic" x="' + (ax + 8) + '" y="' + (pt + 12) + '">y</text></svg>';
+    return { svg: out, expr: expr };
+  }
+
+  function sigNow() {
+    return JSON.stringify([
+      aiProvider.value,
+      aiModel.value,
+      problem.value,
+      notes.value,
+      files.map(function (f) { return [f.file.name, f.file.size, f.include]; })
+    ]);
+  }
+
+  /* ---------- Construcción del Prompt ---------- */
+  async function buildPrompt(imgNames) {
+    var parts = [
+      "Eres un asistente de matemáticas y ciencias que dibuja. Representa visualmente el problema como UN diagrama SVG limpio y fiel a los datos: figuras con proporciones razonables, datos numéricos rotulados, incógnitas marcadas con «?» o con una letra.",
+      "Reglas estrictas del SVG: empieza con <svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">; sin scripts, sin imágenes externas y sin rectángulo de fondo. Trazos y texto con currentColor (stroke=\"currentColor\", fill=\"none\" salvo relleno deliberado). Para destacar usa solo estas clases CSS: acc-s (trazo en color de acento), acc-f (relleno o texto en acento), mut-s y mut-f (secundario), soft-f (relleno suave). Tamaño de texto entre 13 y 18 px.",
+      "Después del cierre </svg> escribe 2 o 3 frases en español explicando qué muestra el dibujo y qué supuestos has tomado. No resuelvas el problema. Responde únicamente con el SVG y esas frases.",
+      "PROBLEMA:\n" + problem.value.trim()
+    ];
+    if (notes.value.trim()) parts.push("NOTAS DE APOYO:\n" + notes.value.trim());
+
+    var budget = 20000, texts = [];
+    for (var i = 0; i < files.length; i++) {
+      var it = files[i];
+      if (it.kind !== "text" || !it.include || budget <= 0) continue;
+      try {
+        var tx = (await it.file.text()).slice(0, Math.min(6000, budget));
+        budget -= tx.length;
+        texts.push("### " + it.file.name + "\n" + tx);
+      } catch (e) {}
+    }
+    if (texts.length) parts.push("DOCUMENTOS DE TEXTO ADJUNTOS:\n" + texts.join("\n\n"));
+    if (imgNames.length) parts.push("IMÁGENES ADJUNTAS (en este orden): " + imgNames.join(", ") + ". Úsalas como contexto del problema.");
+    return parts.join("\n\n");
+  }
+
+  /* ---------- Copiado de prompt en Modo Manual ---------- */
+  async function copyCurrentPrompt(silentFail) {
+    var imgList = files.filter(function (f) { return f.kind === "image" && f.include; }).map(function (f) { return f.file.name; });
+    var prompt = await buildPrompt(imgList);
+    try {
+      await navigator.clipboard.writeText(prompt);
+      var fb = $("copy-feedback");
+      fb.hidden = false;
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { fb.hidden = true; }, 4000);
+      return true;
+    } catch (e) {
+      if (!silentFail) setStatus("No se pudo copiar automáticamente; permite el acceso al portapapeles.", true);
+      return false;
+    }
+  }
+
+  /* ---------- Adaptadores de cada plataforma API ---------- */
+  async function callGemini(prompt, encodedImgs, signal) {
+    var key = aiKey.value.trim();
+    var model = aiModel.value.trim() || "gemini-2.5-flash";
+    if (!key) throw new Error("Falta la clave API de Google Gemini.");
+    var parts = [{ text: prompt }];
+    encodedImgs.forEach(function (img) {
+      parts.push({ inline_data: { mime_type: img.mimeType, data: img.base64 } });
+    });
+    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key);
+    var res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: parts }] }),
+      signal: signal
+    });
+    var data = await res.json();
+    if (!res.ok) throw new Error((data.error && data.error.message) || "Error HTTP " + res.status + " en Gemini");
+    var text = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+      ? data.candidates[0].content.parts.map(function (p) { return p.text || ""; }).join("\n")
+      : "";
+    return { text: text, label: "Gemini (" + model + ")" };
+  }
+
+  async function callOpenAICompatible(providerId, prompt, encodedImgs, signal) {
+    var key = aiKey.value.trim();
+    var model = aiModel.value.trim() || PROVIDERS[providerId].defaultModel;
+    var url = providerId === "openrouter"
+      ? "https://openrouter.ai/api/v1/chat/completions"
+      : providerId === "custom"
+        ? (aiEndpoint.value.trim() || "http://localhost:11434/v1/chat/completions")
+        : "https://api.openai.com/v1/chat/completions";
+
+    if (PROVIDERS[providerId].needsKey && !key) {
+      throw new Error("Falta la clave API de " + PROVIDERS[providerId].name + ".");
+    }
+
+    var content;
+    if (encodedImgs.length) {
+      content = [{ type: "text", text: prompt }];
+      encodedImgs.forEach(function (img) {
+        content.push({ type: "image_url", image_url: { url: img.dataUrl } });
+      });
+    } else {
+      content = prompt;
+    }
+
+    var headers = { "Content-Type": "application/json" };
+    if (key) headers["Authorization"] = "Bearer " + key;
+    if (providerId === "openrouter") {
+      headers["X-Title"] = "Cuaderno de problemas";
+    }
+
+    var res = await fetch(url, {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify({
+        model: model,
+        messages: [{ role: "user", content: content }],
+        temperature: 0.2
+      }),
+      signal: signal
+    });
+    var data = await res.json();
+    if (!res.ok) throw new Error((data.error && data.error.message) || "Error HTTP " + res.status);
+    var text = data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : "";
+    return { text: text, label: PROVIDERS[providerId].name + " (" + model + ")" };
+  }
+
+  async function callAnthropicDirect(prompt, encodedImgs, signal) {
+    var key = aiKey.value.trim();
+    var model = aiModel.value.trim() || "claude-sonnet-4-5";
+    if (!key) throw new Error("Falta la clave API de Anthropic Claude.");
+    var content = [];
+    encodedImgs.forEach(function (img) {
+      content.push({
+        type: "image",
+        source: { type: "base64", media_type: img.mimeType, data: img.base64 }
+      });
+    });
+    content.push({ type: "text", text: prompt });
+
+    var res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      },
+      body: JSON.stringify({
+        model: model,
+        max_tokens: 2048,
+        messages: [{ role: "user", content: content }]
+      }),
+      signal: signal
+    });
+    var data = await res.json();
+    if (!res.ok) throw new Error((data.error && data.error.message) || "Error HTTP " + res.status + " en Claude");
+    var text = Array.isArray(data.content)
+      ? data.content.map(function (b) { return b.text || ""; }).join("\n")
+      : "";
+    return { text: text, label: "Claude (" + model + ")" };
+  }
+
+  /* ---------- Orquestador principal ---------- */
+  async function generate(bypassCache) {
+    var text = problem.value.trim();
+    if (!text) {
+      setStatus("Escribe primero el enunciado del problema.", true);
+      problem.focus();
+      return;
+    }
+
+    /* Si no se fuerza regeneración, comprobar primero si ya existe en la base de datos */
+    if (!bypassCache) {
+      var cached = cpDB.findByProblem(text);
+      if (cached) {
+        loadRecordIntoWorkbench(cached);
+        repNote.textContent = (cached.explanation ? cached.explanation + " · " : "") + "(Recuperado de tu base de datos. Pulsa «Volver a dibujar» si deseas regenerarlo.)";
+        return;
+      }
+    }
+
+    var p = aiProvider.value;
+
+    /* Flujo en Modo Manual dentro de #rep-panel */
+    if (p === "manual") {
+      setStatus("");
+      manualBox.hidden = false;
+      $("toggle-manual-box").hidden = false;
+      $("toggle-manual-box").textContent = "Ocultar panel manual";
+
+      var copied = await copyCurrentPrompt(true);
+      var pastedVal = $("manual-svg").value.trim();
+
+      if (pastedVal && /<svg[\s\S]*?<\/svg>/i.test(pastedVal) && !bypassCache) {
+        await renderAiTextResponse(pastedVal, "IA externa (Manual)", true);
+      } else {
+        var lpManual = localPlot(text);
+        if (lpManual) {
+          var cleanLp = cleanSvg(lpManual.svg) || lpManual.svg;
+          var noteLp = "Gráfica preliminar de y = " + lpManual.expr + ". Pega arriba la respuesta de tu IA para sustituirla por su diagrama.";
+          drawSvg(cleanLp, "Gráfica local", noteLp);
+          setSource("Gráfica local");
+          repNote.textContent = noteLp;
+          await saveCurrentToDB(true);
+        } else {
+          setSource("Modo Manual");
+          repNote.textContent = "";
+          showMsg(
+            (copied
+              ? "Prompt copiado al portapapeles. Ábrelo en Gemini, ChatGPT, Claude o DeepSeek y pega su respuesta en el cuadro de arriba para dibujarlo y guardarlo."
+              : "Pulsa «Copiar prompt» arriba, pégalo en tu IA favorita y pega su respuesta en el cuadro superior."),
+            false
+          );
+        }
+      }
+      $("manual-svg").focus();
+      return;
+    }
+
+    setStatus("");
+    setBusy(true);
+    setSource("");
+    repNote.textContent = "";
+    showMsg("Conectando con " + PROVIDERS[p].name + " para generar el dibujo…", false, true);
+
+    ctl = new AbortController();
+    var lastErr = null;
+
+    try {
+      var imgs = files.filter(function (f) { return f.kind === "image" && f.include; }).slice(0, 4);
+      var names = imgs.map(function (f) { return f.file.name; });
+      var prompt = await buildPrompt(names);
+      var result = null;
+
+      if (p === "claude_artifact") {
+        var sample = window.claude && window.claude.use ? await window.claude.use("sample") : null;
+        if (!sample) throw new Error("El entorno de artefactos de Claude no está disponible aquí.");
+        var opts = {
+          signal: ctl.signal,
+          cache: false,
+          onText: function () { setStatus("Claude está escribiendo el dibujo…"); }
+        };
+        if (imgs.length) opts.images = imgs.map(function (f) { return f.file; });
+        var artRes = await sample(prompt, opts);
+        result = { text: artRes.text, label: "Claude integrado" };
+      } else {
+        var encodedImgs = await Promise.all(imgs.map(function (f) { return fileToBase64(f.file); }));
+        if (p === "gemini") {
+          result = await callGemini(prompt, encodedImgs, ctl.signal);
+        } else if (p === "anthropic") {
+          result = await callAnthropicDirect(prompt, encodedImgs, ctl.signal);
+        } else {
+          result = await callOpenAICompatible(p, prompt, encodedImgs, ctl.signal);
+        }
+      }
+
+      await renderAiTextResponse(result.text, result.label, true);
+      setStatus("");
+      setBusy(false);
+      ctl = null;
+      return;
+    } catch (e) {
+      lastErr = e;
+      ctl = null;
+      if (e && (e.name === "AbortError" || e.code === "cancelled")) {
+        showMsg("Dibujo detenido.", false);
+        setStatus("");
+        setBusy(false);
+        return;
+      }
+    }
+
+    /* Respaldo automático con el graficador matemático local */
+    var lp = localPlot(text);
+    var errDetail = lastErr && lastErr.message ? lastErr.message : "No se pudo conectar con la plataforma seleccionada.";
+    if (lp) {
+      var cleanFallback = cleanSvg(lp.svg) || lp.svg;
+      var noteFallback = "Gráfica de y = " + lp.expr + " calculada localmente. (Aviso IA: " + errDetail + ")";
+      drawSvg(cleanFallback, "Gráfica local", noteFallback);
+      setSource("Gráfica local");
+      repNote.textContent = noteFallback;
+      lastSig = sigNow();
+      await saveCurrentToDB(true);
+    } else {
+      showMsg("No se pudo generar con " + PROVIDERS[p].name + ": " + errDetail + " — Revisa tu clave/modelo en «⚙ Configurar API» o cambia a «Modo Manual».", true);
+      if (PROVIDERS[p].needsKey && !aiKey.value.trim()) {
+        aiDrawer.hidden = false;
+        $("toggle-ai").setAttribute("aria-expanded", "true");
+      }
+    }
+    setStatus("");
+    setBusy(false);
+  }
+
+  /* ---------- UI de Base de Datos (Biblioteca, búsqueda, exportar/importar) ---------- */
+  function fmtDate(ts) {
+    if (!ts) return "";
+    try {
+      return new Date(ts).toLocaleDateString("es-ES", { day: "2-digit", month: "short", year: "numeric" });
+    } catch (e) { return ""; }
+  }
+
+  async function refreshDBUI() {
+    var items = await cpDB.getAll();
+    $("db-count").textContent = String(items.length);
+
+    var q = ($("db-search").value || "").trim().toLowerCase();
+    var filtered = q
+      ? items.filter(function (it) {
+          return (it.problem && it.problem.toLowerCase().indexOf(q) !== -1) ||
+                 (it.notes && it.notes.toLowerCase().indexOf(q) !== -1) ||
+                 (it.source && it.source.toLowerCase().indexOf(q) !== -1);
+        })
+      : items;
+
+    var list = $("db-list");
+    list.textContent = "";
+    $("db-empty").hidden = filtered.length > 0;
+    if (items.length > 0 && filtered.length === 0) {
+      $("db-empty").textContent = "Ningún problema coincide con tu búsqueda.";
+    } else {
+      $("db-empty").textContent = "Aún no hay problemas guardados. Cuando generes una representación, se almacenará aquí automáticamente.";
+    }
+
+    filtered.forEach(function (it) {
+      var card = document.createElement("article");
+      card.className = "db-item";
+
+      var thumb = document.createElement("div");
+      thumb.className = "db-thumb";
+      var safeThumb = cleanSvg(it.svg);
+      if (safeThumb) thumb.innerHTML = safeThumb;
+
+      var probEl = document.createElement("div");
+      probEl.className = "db-prob";
+      probEl.textContent = it.problem;
+      probEl.title = it.problem;
+
+      var meta = document.createElement("div");
+      meta.className = "db-meta";
+      var s1 = document.createElement("span"); s1.textContent = it.source || "Guardado";
+      var s2 = document.createElement("span"); s2.textContent = fmtDate(it.updatedAt);
+      meta.appendChild(s1); meta.appendChild(s2);
+
+      var acts = document.createElement("div");
+      acts.className = "db-item-actions";
+
+      var btnLoad = document.createElement("button");
+      btnLoad.type = "button";
+      btnLoad.className = "btn small primary";
+      btnLoad.textContent = "Abrir";
+      btnLoad.addEventListener("click", function () {
+        loadRecordIntoWorkbench(it);
+        $("db-panel").hidden = true;
+        $("open-db").setAttribute("aria-expanded", "false");
+      });
+
+      var btnDel = document.createElement("button");
+      btnDel.type = "button";
+      btnDel.className = "btn small danger";
+      btnDel.textContent = "🗑";
+      btnDel.title = "Eliminar de la base de datos";
+      btnDel.setAttribute("aria-label", "Eliminar problema");
+      btnDel.addEventListener("click", async function () {
+        await cpDB.remove(it.id);
+        await refreshDBUI();
+        syncHint();
+      });
+
+      acts.appendChild(btnLoad);
+      acts.appendChild(btnDel);
+
+      card.appendChild(thumb);
+      card.appendChild(probEl);
+      card.appendChild(meta);
+      card.appendChild(acts);
+      list.appendChild(card);
+    });
+  }
+
+  $("open-db").addEventListener("click", async function () {
+    var willOpen = $("db-panel").hidden;
+    $("db-panel").hidden = !willOpen;
+    $("open-db").setAttribute("aria-expanded", String(willOpen));
+    if (willOpen) {
+      await refreshDBUI();
+      $("db-search").focus();
+    }
+  });
+  $("close-db").addEventListener("click", function () {
+    $("db-panel").hidden = true;
+    $("open-db").setAttribute("aria-expanded", "false");
+  });
+  $("db-search").addEventListener("input", refreshDBUI);
+
+  $("load-match-btn").addEventListener("click", function () {
+    var match = cpDB.findByProblem(problem.value);
+    if (match) loadRecordIntoWorkbench(match);
+  });
+
+  $("save-db").addEventListener("click", function () {
+    saveCurrentToDB(true);
+  });
+
+  $("dl-svg").addEventListener("click", function () {
+    if (!currentRendered || !currentRendered.svg) return;
+    var blob = new Blob([currentRendered.svg], { type: "image/svg+xml;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "representacion-problema.svg";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  /* Exportar e Importar JSON */
+  $("db-export").addEventListener("click", async function () {
+    var items = await cpDB.getAll();
+    var payload = {
+      app: "Cuaderno de problemas",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      problemas: items
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "base-datos-problemas-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  $("db-import").addEventListener("click", function () {
+    $("db-import-file").click();
+  });
+
+  $("db-import-file").addEventListener("change", async function (e) {
+    var f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    try {
+      var parsed = JSON.parse(await f.text());
+      var list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.problemas) ? parsed.problemas : []);
+      var count = 0;
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        if (!item || !item.problem || !item.svg) continue;
+        var validSvg = cleanSvg(item.svg);
+        if (!validSvg) continue;
+        await cpDB.upsert({
+          problem: item.problem,
+          notes: item.notes || "",
+          svg: validSvg,
+          explanation: item.explanation || "",
+          source: item.source || "Importado"
+        });
+        count++;
+      }
+      await refreshDBUI();
+      syncHint();
+      setStatus("Se importaron " + count + " problemas a la base de datos.");
+    } catch (err) {
+      setStatus("El archivo seleccionado no es una base de datos JSON válida.", true);
+    }
+  });
+
+  /* ---------- Eventos del panel manual dentro de Representación ---------- */
+  $("copy-prompt").addEventListener("click", function () {
+    copyCurrentPrompt(false);
+  });
+
+  $("render-manual").addEventListener("click", function () {
+    var raw = $("manual-svg").value.trim();
+    if (!raw) {
+      showMsg("Pega primero la respuesta de la IA en el cuadro superior.", true);
+      $("manual-svg").focus();
+      return;
+    }
+    renderAiTextResponse(raw, "IA externa (Manual)", true);
+  });
+
+  $("manual-svg").addEventListener("paste", function () {
+    setTimeout(function () {
+      var raw = $("manual-svg").value.trim();
+      if (/<svg[\s\S]*?<\/svg>/i.test(raw)) {
+        renderAiTextResponse(raw, "IA externa (Manual)", true);
+      }
+    }, 30);
+  });
+
+  $("clear-manual").addEventListener("click", function () {
+    $("manual-svg").value = "";
+    $("manual-svg").focus();
+  });
+
+  $("toggle-manual-box").addEventListener("click", function () {
+    var willHide = !manualBox.hidden;
+    manualBox.hidden = willHide;
+    $("toggle-manual-box").textContent = willHide ? "Mostrar panel manual" : "Ocultar panel manual";
+  });
+
+  function openPanel(force) {
+    panel.hidden = false;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    if (!force && aiProvider.value !== "manual" && lastSig === sigNow() && rep.querySelector("svg")) return;
+    generate(force);
+  }
+
+  $("go").addEventListener("click", function () { if (!busy) openPanel(false); });
+  $("regen").addEventListener("click", function () { if (!busy) generate(true); });
+  $("stop").addEventListener("click", function () { if (ctl) ctl.abort(); });
+  $("close").addEventListener("click", function () {
+    if (ctl) ctl.abort();
+    panel.hidden = true;
+    $("go").focus();
+  });
+
+  /* ---------- Carga automática de problemas.json del repositorio ----------
+     Si existe un archivo "problemas.json" junto a esta página (GitHub Pages),
+     se añaden a la base de datos local los problemas que aún no estén en ella.
+     No sobrescribe lo que ya tengas guardado en este navegador. */
+  async function loadSeedFromRepo() {
+    try {
+      var res = await fetch("problemas.json", { cache: "no-store" });
+      if (!res.ok) return;
+      var parsed = await res.json();
+      var list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.problemas) ? parsed.problemas : []);
+      await cpDB.getAll();
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        if (!it || !it.problem || !it.svg || cpDB.findByProblem(it.problem)) continue;
+        var svg = cleanSvg(it.svg);
+        if (!svg) continue;
+        await cpDB.upsert({
+          problem: it.problem,
+          notes: it.notes || "",
+          svg: svg,
+          explanation: it.explanation || "",
+          source: it.source || "Repositorio"
+        });
+      }
+    } catch (e) { /* sin problemas.json o abierto como archivo local: se ignora */ }
+  }
+
+  /* Inicializar: cargar el JSON del repositorio y refrescar contador y coincidencias */
+  loadSeedFromRepo().then(refreshDBUI).then(syncHint);
+})();
+</script>
+
+</body>
+</html>
